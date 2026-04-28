@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19.5 – מערך אובייקטים (Array of Objects) + null בתאים - יובל זכאי</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="print.css" media="print">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="cursor-glow"></div>
+
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="loader-content">
+            <div class="loader-text">טוען מערך תלמידים...</div>
+            <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="glass-nav">
+        <div class="nav-content">
+            <div class="nav-logo">
+                <i class="ph ph-code"></i> יובל זכאי
+            </div>
+            <ul class="nav-chapters">
+                <li><a href="#intro"><span class="ch-num">00</span> פתיחה</a></li>
+                <li><a href="#goal"><span class="ch-num">01</span> מטרה</a></li>
+                <li><a href="#what"><span class="ch-num">02</span> מערך אובייקטים</a></li>
+                <li><a href="#part1"><span class="ch-num">03</span> חלק 1</a></li>
+                <li><a href="#part2"><span class="ch-num">04</span> חלק 2</a></li>
+                <li><a href="#part3"><span class="ch-num">05</span> חלק 3</a></li>
+                <li><a href="#part4"><span class="ch-num">06</span> חלק 4</a></li>
+                <li><a href="#part5"><span class="ch-num">07</span> חלק 5</a></li>
+                <li><a href="#part6"><span class="ch-num">08</span> פעולות נפוצות</a></li>
+                <li><a href="#summary"><span class="ch-num">09</span> סיכום</a></li>
+                <li><a href="#practice"><span class="ch-num">10</span> תרגול</a></li>
+            </ul>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </nav>
+
+    <!-- Floating chapter rail -->
+    <aside class="chapter-rail">
+        <a href="#intro" data-label="פתיחה"></a>
+        <a href="#goal" data-label="מטרה"></a>
+        <a href="#what" data-label="מערך אובייקטים"></a>
+        <a href="#part1" data-label="יצירת מערך"></a>
+        <a href="#part2" data-label="מילוי באובייקטים"></a>
+        <a href="#part3" data-label="מעבר והדפסה"></a>
+        <a href="#part4" data-label="סכנת ה-null"></a>
+        <a href="#part5" data-label="בדיקת null"></a>
+        <a href="#part6" data-label="פעולות נפוצות"></a>
+        <a href="#summary" data-label="סיכום"></a>
+        <a href="#practice" data-label="תרגול"></a>
+    </aside>
+
+    <main class="presentation-container">
+        <!-- Hero Section -->
+        <section class="hero-section" id="intro">
+            <div class="hero-bg-anim"><div class="grid-plane"></div></div>
+            <div class="hero-content">
+                <div class="badge">שיעור 19.5</div>
+                <h1 class="glitch-text" data-text="מערך אובייקטים + null בתאים">
+                    19.5 – מערך אובייקטים (Array of Objects) + null בתאים 📦👨🎓🧯
+                </h1>
+                <p class="subtitle">(עדיין בלי static, בלי הרשאות גישה — רק עבודה נכונה עם אובייקטים ומערכים.)</p>
+                <div class="copyright">
+                    בס"ד | כל הזכויות שמורות © יובל זכאי. אין להעתיק, לשכפל או להפיץ ללא אישור מראש.
+                </div>
+            </div>
+            <div class="scroll-indicator" style="margin-top: 4rem; font-size: 2rem; color: var(--accent-blue); animation: bounce 2s infinite;">
+                <i class="ph ph-caret-double-down"></i>
+            </div>
+        </section>
+
+        <!-- Goal -->
+        <div class="chapter-divider">
+            <div class="chapter-orb"></div>
+            <div class="chapter-number">CHAPTER 01</div>
+            <div class="chapter-title">מטרה</div>
+        </div>
+
+        <section class="content-section" id="goal">
+            <div class="glass-card outline-blue">
+                <div class="card-header">
+                    <i class="ph ph-target text-blue"></i>
+                    <h2>מטרה 🎯</h2>
+                </div>
+                <p class="big-text">
+                    שהתלמיד יבין מה זה “מערך של תלמידים”, למה תאים יכולים להיות null, איך עובדים נכון בלי לקרוס, ואיך מבצעים פעולות נפוצות על מערך אובייקטים בצורה מסודרת ומקצועית ✅🧠💎
+                </p>
+            </div>
+        </section>
+
+        <!-- What is -->
+        <div class="chapter-divider">
+            <div class="chapter-orb"></div>
+            <div class="chapter-number">CHAPTER 02</div>
+            <div class="chapter-title">מה זה מערך של אובייקטים?</div>
+        </div>
+
+        <section class="content-section" id="what">
+            <div class="split-layout reverse">
+                <div class="explanation">
+                    <div class="part-badge danger-badge">קודם כל: מה זה “מערך של אובייקטים”? 📦👤</div>
+                    <p>במערך של <code>int</code>, כל תא מחזיק ערך מספרי.</p>
+                    <p>במערך של <code>Student</code>, כל תא מחזיק הפניה (Reference) לאובייקט Student 🔗</p>
+                    <p><strong>כלומר:</strong></p>
+                    <ul style="margin-top: 1rem;">
+                        <li><i class="ph ph-check-circle" style="color: var(--accent-green);"></i> תא יכול להחזיק אובייקט ✅</li>
+                        <li><i class="ph ph-warning" style="color: var(--accent-red);"></i> ותא יכול גם להיות ריק → null 🧯</li>
+                    </ul>
+                    <div class="alert-box danger" style="margin-top: 2rem; border-color: var(--accent-red);">
+                        <i class="ph ph-warning-octagon" style="color: var(--accent-red);"></i>
+                        <p style="color: var(--accent-red);">
+                        <strong>וזה בדיוק המקור לרוב הקריסות בשלב הזה אם לא לומדים נכון ⚠️</strong>
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="compare-grid" style="flex: 1; align-self: flex-start;">
+                    <div class="compare-item" style="border-color: var(--accent-blue);">
+                        <i class="ph ph-hash text-blue"></i>
+                        <h3 class="text-blue" dir="ltr">int[]</h3>
+                        <p>מחזיק ערכים רגילים כמו 5, 10, -3.</p>
+                    </div>
+                    <div class="compare-item" style="border-color: var(--accent-purple);">
+                        <i class="ph ph-cube text-purple"></i>
+                        <h3 class="text-purple" dir="ltr">Student[]</h3>
+                        <p>מחזיק רפרנסים. מצביע לאובייקטים בזיכרון, או null כשאין כלום.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="visualizer-block" style="margin-top: 3rem;">
+                <h3 class="vis-title"><i class="ph ph-squares-four"></i> Array cell holding value vs reference</h3>
+                <div class="flowchart" dir="ltr" style="flex-wrap: wrap; gap: 1.5rem;">
+                    <div class="memory-box blue-border">
+                        <div class="memory-title" style="color: var(--text-main);" dir="ltr">int[] numbers</div>
+                        <div class="memory-field"><span class="name">[0]</span> <span class="val">10</span></div>
+                        <div class="memory-field"><span class="name">[1]</span> <span class="val">20</span></div>
+                    </div>
+                    <div class="flow-arrow"><i class="ph ph-arrows-left-right"></i></div>
+                    <div class="memory-box purple-border">
+                        <div class="memory-title" style="color: var(--text-main);" dir="ltr">Student[] students</div>
+                        <div class="memory-field"><span class="name">[0]</span> <span class="val" style="color: var(--accent-green);">ref ──></span></div>
+                        <div class="memory-field"><span class="name">[1]</span> <span class="val" style="color: var(--accent-red);">null 🧯</span></div>
+                    </div>
+                    <div class="flow-arrow"><i class="ph ph-arrow-right"></i></div>
+                    <div class="memory-box green-border" style="min-width: 160px; width: auto;">
+                        <div class="memory-title" dir="ltr">Student Obj</div>
+                        <div class="memory-field"><span class="name">id</span> <span class="val">101</span></div>
+                        <div class="memory-field"><span class="name">name</span> <span class="val">"Dana"</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 1 -->
+        <div class="chapter-divider">
+            <div class="chapter-orb"></div>
+            <div class="chapter-number">CHAPTER 03</div>
+            <div class="chapter-title">חלק 1: יצירת מערך</div>
+        </div>
+
+        <section class="content-section" id="part1">
+            <div class="split-layout">
+                <div class="explanation">
+                    <div class="part-badge">חלק 1 — יצירת מערך של Students (בלי יצירת אובייקטים עדיין) 🧱📦</div>
+                    <h2>קוד 1: יצירת מערך בלבד</h2>
+                    <p><strong>מה הקוד עושה?</strong><br>
+                    יוצר מערך באורך 3, אבל עדיין לא יוצר תלמידים.</p>
+                    
+                    <div class="glass-card outline-blue" style="margin-top: 2rem; padding: 2rem;">
+                        <h3 class="text-blue" style="margin-bottom: 1rem;">הסבר מקצועי מאוד 🧠✨</h3>
+                        <p>מה נוצר כאן?</p>
+                        <ul style="list-style-type: '✅ '; margin-right: 1rem; margin-top: 1rem;">
+                            <li>נוצר מערך שיש בו 3 תאים.</li>
+                        </ul>
+                        <ul style="list-style-type: '❌ '; margin-right: 1rem; margin-top: 0.5rem; color: var(--accent-red);">
+                            <li>לא נוצר אף Student עדיין.</li>
+                        </ul>
+                        <p style="margin-top: 1rem;">לכן — כל התאים מתחילים כ־null 🧯🧯🧯</p>
+                    </div>
+                    <div class="alert-box" style="margin-top: 1rem; background: rgba(255, 209, 102, 0.1); border-right-color: var(--accent-yellow);">
+                        <i class="ph ph-star" style="color: var(--accent-yellow);"></i>
+                        <p style="color: var(--accent-yellow);">
+                        <strong>📌 משפט חשוב לתלמידים:</strong><br>
+                        “יצרתי מערך של תלמידים ≠ יצרתי תלמידים.” 🏆
+                        </p>
+                    </div>
+                </div>
+                <div class="code-window">
+                    <div class="window-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="filename">קוד 1: מערך של תלמידים</span>
+                    </div>
+                    <pre><code><span class="type">Student</span>[] students = <span class="keyword">new</span> <span class="type">Student</span>[<span class="string">3</span>];</code></pre>
+                </div>
+            </div>
+
+            <!-- Visualizer Part 1 -->
+            <div class="visualizer-block" style="margin-top: 3rem;">
+                <h3 class="vis-title"><i class="ph ph-squares-four"></i> New array with all null cells</h3>
+                <div class="flowchart" style="justify-content: center;">
+                    <div class="memory-box red-border" style="width: 200px; text-align: center;">
+                        <div class="memory-title" style="color: var(--text-main);" dir="ltr">students</div>
+                        <div class="memory-field"><span class="name">[0]</span> <span class="val" style="color: var(--accent-red);">null 🧯</span></div>
+                        <div class="memory-field"><span class="name">[1]</span> <span class="val" style="color: var(--accent-red);">null 🧯</span></div>
+                        <div class="memory-field"><span class="name">[2]</span> <span class="val" style="color: var(--accent-red);">null 🧯</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 2 -->
+        <div class="chapter-divider">
+            <div class="chapter-orb"></div>
+            <div class="chapter-number">CHAPTER 04</div>
+            <div class="chapter-title">חלק 2: מילוי באובייקטים</div>
+        </div>
+
+        <section class="content-section" id="part2">
+            <div class="split-layout reverse">
+                <div class="explanation">
+                    <div class="part-badge">חלק 2 — מילוי תאים באובייקטים (new לכל תא) 🏗️👨🎓</div>
+                    <h2>קוד 2: יצירת תלמידים בתוך תאים ✅</h2>
+                    <p><strong>מה הקוד עושה?</strong><br>
+                    ממלא את תאי המערך באובייקטים.</p>
+                    
+                    <div class="glass-card outline-purple" style="margin-top: 2rem; padding: 2rem;">
+                        <h3 class="text-purple" style="margin-bottom: 1rem;">הסבר מקצועי 🧠✨</h3>
+                        <p>עכשיו בכל תא יש הפניה לאובייקט.</p>
+                        <p><code>students[0]</code> מצביע לתלמיד הראשון, וכו’ 🔗✅</p>
+                    </div>
+                </div>
+                <div class="code-window">
+                    <div class="window-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="filename">קוד 2: מילוי מערך</span>
+                    </div>
+                    <pre><code>students[<span class="string">0</span>] = <span class="keyword">new</span> <span class="type">Student</span>(<span class="string">101</span>, <span class="string">"Dana"</span>, <span class="string">88</span>);
+students[<span class="string">1</span>] = <span class="keyword">new</span> <span class="type">Student</span>(<span class="string">102</span>, <span class="string">"Noa"</span>, <span class="string">95</span>);
+students[<span class="string">2</span>] = <span class="keyword">new</span> <span class="type">Student</span>(<span class="string">103</span>, <span class="string">"Yuval"</span>, <span class="string">70</span>);</code></pre>
+                </div>
+            </div>
+
+            <!-- Visualizer Part 2 -->
+            <div class="visualizer-block" style="margin-top: 3rem;">
+                <h3 class="vis-title"><i class="ph ph-link"></i> Filling cells with new Student(...)</h3>
+                <div style="display: flex; flex-direction: column; gap: 1rem; max-width: 580px; margin: 1.5rem auto 0;" dir="ltr">
+                    <div style="display: flex; align-items: center; gap: 1.2rem;">
+                        <div class="memory-box blue-border" style="width: 110px; padding: 0.8rem 1rem; flex-shrink: 0;">
+                            <div class="memory-field"><span class="name">[0]</span> <span class="val" style="color: var(--accent-green);">ref</span></div>
+                        </div>
+                        <span style="color: var(--accent-green); font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; flex-shrink: 0;">──›</span>
+                        <div class="memory-box green-border" style="flex: 1; padding: 0.8rem 1rem;">
+                            <div class="memory-title" style="font-size: 0.95rem; margin-bottom: 0; padding-bottom: 0; border-bottom: none;" dir="ltr">Student("Dana", 88)</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1.2rem;">
+                        <div class="memory-box blue-border" style="width: 110px; padding: 0.8rem 1rem; flex-shrink: 0;">
+                            <div class="memory-field"><span class="name">[1]</span> <span class="val" style="color: var(--accent-green);">ref</span></div>
+                        </div>
+                        <span style="color: var(--accent-green); font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; flex-shrink: 0;">──›</span>
+                        <div class="memory-box green-border" style="flex: 1; padding: 0.8rem 1rem;">
+                            <div class="memory-title" style="font-size: 0.95rem; margin-bottom: 0; padding-bottom: 0; border-bottom: none;" dir="ltr">Student("Noa", 95)</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 1.2rem;">
+                        <div class="memory-box blue-border" style="width: 110px; padding: 0.8rem 1rem; flex-shrink: 0;">
+                            <div class="memory-field"><span class="name">[2]</span> <span class="val" style="color: var(--accent-green);">ref</span></div>
+                        </div>
+                        <span style="color: var(--accent-green); font-family: 'JetBrains Mono', monospace; font-size: 1.3rem; flex-shrink: 0;">──›</span>
+                        <div class="memory-box green-border" style="flex: 1; padding: 0.8rem 1rem;">
+                            <div class="memory-title" style="font-size: 0.95rem; margin-bottom: 0; padding-bottom: 0; border-bottom: none;" dir="ltr">Student("Yuval", 70)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 3 -->
+        <div class="chapter-divider">
+            <div class="chapter-orb"></div>
+            <div class="chapter-number">CHAPTER 05</div>
+            <div class="chapter-title">חלק 3: מעבר והדפסה</div>
+        </div>
+
+        <section class="content-section" id="part3">
+            <div class="split-layout">
+                <div class="explanation">
+                    <div class="part-badge">חלק 3 — מעבר על מערך אובייקטים והדפסה 🖨️📦</div>
+                    <p>כאן יש שני דברים שחשוב ללמד:</p>
+                    <ul>
+                        <li>איך ניגשים לאובייקט מתוך התא</li>
+                        <li>איך מדפיסים אותו בצורה מקצועית (ToString) 🧾</li>
+                    </ul>
+                    
+                    <h2 style="margin-top: 2rem;">קוד 3: הדפסת כל התלמידים בלולאת for 🔁</h2>
+                    <p><strong>מה הקוד עושה?</strong><br>
+                    עובר על כל התאים ומדפיס את האובייקט בכל תא.</p>
+                    
+                    <div class="glass-card outline-blue" style="margin-top: 2rem; padding: 2rem;">
+                        <h3 class="text-blue" style="margin-bottom: 1rem;">הסבר מקצועי מאוד 🧠💎</h3>
+                        <p><code>Console.WriteLine(students[i])</code></p>
+                        <p>מפעיל את ToString() של Student (אם הגדרנו פונקציה כזאת) 🧾</p>
+                        <p>זה בדיוק למה ToString() חשוב: הוא הופך מערך של אובייקטים לקל לבדיקה ✅</p>
+                    </div>
+                </div>
+                <div class="code-window">
+                    <div class="window-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="filename">קוד 3: הדפסה בלולאה</span>
+                    </div>
+                    <pre><code><span class="keyword">for</span> (<span class="type">int</span> i = <span class="string">0</span>; i < students.Length; i++)
+{
+    <span class="type">Console</span>.WriteLine(students[i]);
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 4 -->
+        <div class="chapter-divider">
+            <div class="chapter-orb"></div>
+            <div class="chapter-number">CHAPTER 06</div>
+            <div class="chapter-title">חלק 4: סכנת ה-null</div>
+        </div>
+
+        <section class="content-section" id="part4">
+            <div class="split-layout reverse">
+                <div class="explanation">
+                    <div class="part-badge danger-badge">חלק 4 — הבעיה הגדולה: תאים null (ולמה זה קורס) 🧯⚠️</div>
+                    <p>במערך אמיתי, לא תמיד כל התאים מלאים. לפעמים יש “חורים”.</p>
+                    
+                    <h2 style="margin-top: 2rem;">קוד 4: מערך עם תא ריק (null) 🧯</h2>
+                    <p><strong>מה הקוד עושה?</strong><br>
+                    ממלא רק שני תאים ומשאיר אחד null.</p>
+                    
+                    <div class="glass-card outline-red" style="margin-top: 2rem; padding: 2rem;">
+                        <h3 class="text-red" style="margin-bottom: 1rem;">הסבר מקצועי 🧠✨</h3>
+                        <p><code>students[2]</code> עדיין null.</p>
+                        <p>אם ננסה לעשות <code>students[2].grade</code> → <strong>התוכנית תקרוס</strong> 💥</p>
+                        <p>כי אין אובייקט לגשת אליו.</p>
+                    </div>
+                </div>
+                <div class="code-window">
+                    <div class="window-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="filename">קוד 4: תא ריק</span>
+                    </div>
+                    <pre><code><span class="type">Student</span>[] students = <span class="keyword">new</span> <span class="type">Student</span>[<span class="string">3</span>];
+
+students[<span class="string">0</span>] = <span class="keyword">new</span> <span class="type">Student</span>(<span class="string">101</span>, <span class="string">"Dana"</span>, <span class="string">88</span>);
+students[<span class="string">1</span>] = <span class="keyword">new</span> <span class="type">Student</span>(<span class="string">102</span>, <span class="string">"Noa"</span>, <span class="string">95</span>);
+<span class="comment">// students[2] נשאר null</span></code></pre>
+                </div>
+            </div>
+
+            <!-- Crash Warning Visualizer -->
+            <div class="visualizer-block" style="margin-top: 3rem; border-color: var(--accent-red); background: rgba(255, 77, 109, 0.05);">
+                <h3 class="vis-title" style="color: var(--accent-red);"><i class="ph ph-warning"></i> Crash scenario: students[i].grade when null</h3>
+                <div class="flowchart" style="justify-content: center;" dir="ltr">
+                    <div class="flow-node action" dir="ltr" style="border-color: var(--accent-red);">Console.WriteLine(students[2].grade)</div>
+                    <div class="flow-arrow"><i class="ph ph-arrow-right"></i></div>
+                    <div class="flow-node shield" dir="ltr" style="background: rgba(255,0,0,0.2); border-color: red; color: red;">💥 NullReferenceException!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 5 -->
+        <div class="chapter-divider">
+            <div class="chapter-orb"></div>
+            <div class="chapter-number">CHAPTER 07</div>
+            <div class="chapter-title">חלק 5: בדיקת null</div>
+        </div>
+
+        <section class="content-section" id="part5">
+            <div class="split-layout">
+                <div class="explanation">
+                    <div class="part-badge">חלק 5 — הדרך הנכונה: בדיקת null לפני שימוש ✅🛡️</div>
+                    <h2>קוד 5: הדפסה בטוחה (לא קורסת) 🧯✅</h2>
+                    <p><strong>מה הקוד עושה?</strong><br>
+                    מדפיס תלמידים קיימים, ואם התא null מדפיס “Empty”.</p>
+                    
+                    <div class="glass-card outline-green" style="margin-top: 2rem; padding: 2rem;">
+                        <h3 class="text-green" style="margin-bottom: 1rem;">הסבר מקצועי מאוד 🧠💎</h3>
+                        <p>זה הדפוס החשוב ביותר בעבודה עם מערך אובייקטים:</p>
+                        <ul style="list-style-type: '✅ '; margin-right: 1rem; margin-top: 1rem;">
+                            <li>קודם בודקים null</li>
+                            <li>רק אז ניגשים לשדות/מתודות</li>
+                        </ul>
+                        <p style="margin-top: 1rem;">זה מונע קריסות ועושה את הקוד אמין 🛡️</p>
+                    </div>
+                </div>
+                <div class="code-window">
+                    <div class="window-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="filename">קוד 5: הדפסה בטוחה</span>
+                    </div>
+                    <pre><code><span class="keyword">for</span> (<span class="type">int</span> i = <span class="string">0</span>; i < students.Length; i++)
+{
+    <span class="keyword">if</span> (students[i] == <span class="keyword">null</span>)
+        <span class="type">Console</span>.WriteLine(<span class="string">"Empty"</span>);
+    <span class="keyword">else</span>
+        <span class="type">Console</span>.WriteLine(students[i]);
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Safe loop with null check flowchart -->
+            <div class="visualizer-block" style="margin-top: 3rem;">
+                <h3 class="vis-title"><i class="ph ph-shield-check"></i> Safe loop with null check flowchart</h3>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem; padding: 1rem 0;">
+                    <div class="flow-node decision" dir="ltr">students[i] == null ?</div>
+                    <div style="display: flex; gap: 5rem; align-items: flex-start; flex-wrap: wrap; justify-content: center;">
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.6rem;">
+                            <div style="width: 2px; height: 28px; background: var(--accent-red); opacity: 0.7;"></div>
+                            <span style="color: var(--accent-red); font-weight: 800; font-family: 'JetBrains Mono', monospace; font-size: 1rem;">YES</span>
+                            <div class="flow-node" style="background: rgba(255, 77, 109, 0.1); border-color: var(--accent-red); color: var(--text-main); text-align: center;" dir="ltr">Print "Empty"</div>
+                        </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 0.6rem;">
+                            <div style="width: 2px; height: 28px; background: var(--accent-green); opacity: 0.7;"></div>
+                            <span style="color: var(--accent-green); font-weight: 800; font-family: 'JetBrains Mono', monospace; font-size: 1rem;">NO</span>
+                            <div class="flow-node shield" style="background: rgba(6, 214, 160, 0.1); border-color: var(--accent-green); color: var(--text-main); text-align: center;" dir="ltr">Print students[i]</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 6 -->
+        <div class="chapter-divider">
+            <div class="chapter-orb"></div>
+            <div class="chapter-number">CHAPTER 08</div>
+            <div class="chapter-title">חלק 6: פעולות נפוצות</div>
+        </div>
+
+        <section class="content-section" id="part6">
+            <div class="part-badge">חלק 6 — פעולות נפוצות על מערך אובייקטים (מקצועי, בלי לסבך) ⚙️📦</div>
+            
+            <!-- Count -->
+            <div class="split-layout reverse" style="margin-top: 2rem;">
+                <div class="explanation">
+                    <h2>פעולה 1: ספירה — כמה תלמידים קיימים (לא null) 🔢</h2>
+                    <p><strong>מה הקוד עושה?</strong><br>
+                    סופר כמה תאים מכילים תלמיד אמיתי.</p>
+                    
+                    <div class="glass-card outline-blue" style="margin-top: 2rem; padding: 2rem;">
+                        <h3 class="text-blue" style="margin-bottom: 1rem;">הסבר מקצועי 🧠✨</h3>
+                        <p>זה שימושי כי במערך יש אורך קבוע, אבל בפועל יש אולי פחות תלמידים אמיתיים ✅</p>
+                    </div>
+                </div>
+                <div class="code-window">
+                    <div class="window-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="filename">קוד 6: ספירת תלמידים</span>
+                    </div>
+                    <pre><code><span class="type">int</span> count = <span class="string">0</span>;
+
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="string">0</span>; i < students.Length; i++)
+{
+    <span class="keyword">if</span> (students[i] != <span class="keyword">null</span>)
+        count++;
+}
+
+<span class="type">Console</span>.WriteLine(count);</code></pre>
+                </div>
+            </div>
+
+            <!-- Best Student -->
+            <div class="split-layout" style="margin-top: 4rem;">
+                <div class="explanation">
+                    <h2>פעולה 2: מציאת תלמיד מצטיין (הציון הגבוה ביותר) 🏆</h2>
+                    <p><strong>מה הקוד עושה?</strong><br>
+                    מוצא את האינדקס של התלמיד עם הציון הגבוה ביותר (מתעלם מ־null).</p>
+                    
+                    <div class="glass-card outline-purple" style="margin-top: 2rem; padding: 2rem;">
+                        <h3 class="text-purple" style="margin-bottom: 1rem;">הסבר מקצועי מאוד 🧠💎</h3>
+                        <ul style="list-style-type: '🏆 '; margin-right: 1rem; margin-top: 1rem;">
+                            <li><code>bestIndex = -1</code> אומר “עוד לא מצאתי אף תלמיד”</li>
+                            <li>רק כשנמצא תא לא null, מתחילים להשוות</li>
+                            <li>ההשוואה נעשית רק בין תלמידים קיימים ✅</li>
+                            <li>אם bestIndex נשאר -1 → אין תלמידים במערך בכלל.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="code-window">
+                    <div class="window-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="filename">קוד 7: מציאת מצטיין</span>
+                    </div>
+                    <pre><code><span class="type">int</span> bestIndex = -<span class="string">1</span>;
+
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="string">0</span>; i < students.Length; i++)
+{
+    <span class="keyword">if</span> (students[i] != <span class="keyword">null</span>)
+    {
+        <span class="keyword">if</span> (bestIndex == -<span class="string">1</span> || students[i].grade > students[bestIndex].grade)
+            bestIndex = i;
+    }
+}
+
+<span class="keyword">if</span> (bestIndex == -<span class="string">1</span>)
+    <span class="type">Console</span>.WriteLine(<span class="string">"There are no students in the array!"</span>);
+<span class="keyword">else</span>
+{
+    <span class="type">Console</span>.WriteLine(bestIndex);
+    <span class="type">Console</span>.WriteLine(students[bestIndex].grade);
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- Average -->
+            <div class="split-layout reverse" style="margin-top: 4rem;">
+                <div class="explanation">
+                    <h2>פעולה 3: ממוצע ציונים (רק של תלמידים קיימים) 📊</h2>
+                    <p><strong>מה הקוד עושה?</strong><br>
+                    מחשב ממוצע ציונים ומתעלם מתאים null.</p>
+                    
+                    <div class="glass-card outline-blue" style="margin-top: 2rem; padding: 2rem;">
+                        <h3 class="text-blue" style="margin-bottom: 1rem;">הסבר מקצועי 🧠✨</h3>
+                        <ul style="list-style-type: '✅ '; margin-right: 1rem; margin-top: 1rem;">
+                            <li>אסור לחלק ב־0, לכן בודקים <code>count == 0</code> ✅</li>
+                            <li>רק תלמידים קיימים נכנסים לממוצע</li>
+                            <li>המרה ל־<code>double</code> נותנת תוצאה עם נקודה ולא מספר שלם 📌</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="code-window">
+                    <div class="window-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="filename">קוד 8: ממוצע ציונים</span>
+                    </div>
+                    <pre><code><span class="type">double</span> sum = <span class="string">0</span>;
+<span class="type">int</span> count = <span class="string">0</span>;
+
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="string">0</span>; i < students.Length; i++)
+{
+    <span class="keyword">if</span> (students[i] != <span class="keyword">null</span>)
+    {
+        sum = sum + students[i].grade;
+        count++;
+    }
+}
+
+<span class="keyword">if</span> (count > <span class="string">0</span>)
+    <span class="type">Console</span>.WriteLine($<span class="string">"The Ave is : {sum / count}"</span>);
+<span class="keyword">else</span>
+    <span class="type">Console</span>.WriteLine(<span class="string">"There are no valid students!"</span>);</code></pre>
+                </div>
+            </div>
+
+            <!-- Find -->
+            <div class="split-layout" style="margin-top: 4rem;">
+                <div class="explanation">
+                    <h2>פעולה 4: חיפוש לפי id (חיפוש לינארי) 🔎</h2>
+                    <p><strong>מה הקוד עושה?</strong><br>
+                    מחפש תלמיד לפי id ומדפיס אותו אם נמצא.</p>
+                    
+                    <div class="glass-card outline-purple" style="margin-top: 2rem; padding: 2rem;">
+                        <h3 class="text-purple" style="margin-bottom: 1rem;">הסבר מקצועי מאוד 🧠💎</h3>
+                        <ul style="list-style-type: '🔎 '; margin-right: 1rem; margin-top: 1rem;">
+                            <li>זה חיפוש לינארי: עוברים תא תא</li>
+                            <li><code>found == null</code> מונע החלפה אם איכשהו יש עוד התאמה</li>
+                            <li>בסוף או שמצאנו Student או שלא ✅</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="code-window">
+                    <div class="window-header">
+                        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                        <span class="filename">קוד 9: חיפוש לפי ID</span>
+                    </div>
+                    <pre><code><span class="type">int</span> searchId = <span class="string">102</span>;
+<span class="type">Student</span> found = <span class="keyword">null</span>;
+
+<span class="keyword">for</span> (<span class="type">int</span> i = <span class="string">0</span>; i < students.Length; i++)
+{
+    <span class="keyword">if</span> (found == <span class="keyword">null</span> && students[i] != <span class="keyword">null</span> && students[i].id == searchId)
+        found = students[i];
+}
+
+<span class="keyword">if</span> (found == <span class="keyword">null</span>)
+    <span class="type">Console</span>.WriteLine(<span class="string">"Not found"</span>);
+<span class="keyword">else</span>
+    <span class="type">Console</span>.WriteLine(found);</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <div class="chapter-divider">
+            <div class="chapter-orb"></div>
+            <div class="chapter-number">CHAPTER 09</div>
+            <div class="chapter-title">סיכום השיעור</div>
+        </div>
+
+        <section class="content-section" id="summary">
+            <div class="glass-card outline-purple">
+                <div class="card-header" style="justify-content: center;">
+                    <i class="ph ph-graduation-cap text-purple" style="font-size: 4rem;"></i>
+                    <h2>סיכום השיעור 🧠💎</h2>
+                </div>
+                <div style="font-size: 1.5rem; line-height: 2; text-align: center; max-width: 800px; margin: 0 auto;">
+                    <ul style="list-style: none; padding: 0;">
+                        <li><i class="ph ph-check text-purple"></i> מערך <code>Student</code> מחזיק הפניות (References) 🔗</li>
+                        <li><i class="ph ph-check text-purple"></i> מערך חדש מתחיל עם תאים null 🧯</li>
+                        <li><i class="ph ph-check text-purple"></i> כל תא צריך <code>new</code> כדי שיהיה אובייקט ✅</li>
+                        <li><i class="ph ph-check text-purple"></i> חייבים לבדוק null לפני גישה לשדות/מתודות 🛡️</li>
+                        <li><i class="ph ph-check text-purple"></i> למדנו פעולות נפוצות: ספירה, מצטיין, ממוצע, חיפוש 🔎📊🏆</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Practice Section -->
+        <div class="chapter-divider">
+            <div class="chapter-orb"></div>
+            <div class="chapter-number">PREMIUM PRACTICE ZONE</div>
+            <div class="chapter-title">תרגול (20 שאלות) 💪🔥🧠</div>
+        </div>
+
+        <section class="content-section" id="practice">
+            <div class="practice-area">
+                <div class="practice-header">
+                    <p class="practice-sub" style="font-size: 1.2rem; margin-bottom: 2rem;">המחלקה Student עם שדות, מתודות ו־ToString. בלי ReadLine ✅</p>
+                    <div class="code-window" style="margin-bottom: 2rem;">
+                        <pre style="direction: ltr; text-align: left;"><code><span class="keyword">public class</span> <span class="type">Student</span>
+{
+    <span class="keyword">public</span> <span class="type">int</span> id;
+    <span class="keyword">public</span> <span class="type">string</span> name;
+    <span class="keyword">public</span> <span class="type">int</span> grade;
+
+    <span class="keyword">public</span> <span class="type">Student</span>() {}
+    
+    <span class="keyword">public</span> <span class="type">Student</span>(<span class="type">int</span> idValue, <span class="type">string</span> nameValue, <span class="type">int</span> gradeValue)
+    {
+        id = idValue;
+        name = nameValue;
+        grade = gradeValue;
+    }
+
+    <span class="keyword">public void</span> AddBonus(<span class="type">int</span> points) { grade += points; }
+    <span class="keyword">public bool</span> IsExcellent() { <span class="keyword">return</span> grade >= <span class="string">90</span>; }
+    <span class="keyword">public override string</span> ToString() { <span class="keyword">return</span> $<span class="string">"{id} - {name} - {grade}"</span>; }
+}</code></pre>
+                    </div>
+                    <div class="practice-info">
+                        <span class="level-easy ex-level">🟩 קל</span>
+                        <span class="level-med ex-level">🟦 בינוני</span>
+                        <span class="level-hard ex-level">🟧 מתקדם</span>
+                        <span class="level-expert ex-level">🟥 אתגר</span>
+                    </div>
+                </div>
+
+                <!-- Easy -->
+                <h3 class="practice-group-title easy"><i class="ph ph-leaf"></i> שאלות קלות</h3>
+                <div class="exercises-grid">
+                    <div class="exercise-card" style="border-color: rgba(6, 214, 160, 0.3);">
+                        <div class="ex-number">01</div>
+                        <div class="ex-content">צור מערך <code>Student[]</code> באורך 5. אל תמלא אותו. הדפס את התאים (מה יודפס?).</div>
+                        <span class="ex-level level-easy">קל</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(6, 214, 160, 0.3);">
+                        <div class="ex-number">02</div>
+                        <div class="ex-content">מלא את התא הראשון בלבד בתלמיד. הדפס את כל התאים בצורה בטוחה (null → "Empty").</div>
+                        <span class="ex-level level-easy">קל</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(6, 214, 160, 0.3);">
+                        <div class="ex-number">03</div>
+                        <div class="ex-content">מלא שני תאים בתלמידים שונים. הדפס את שמות התלמידים (רק אם לא null).</div>
+                        <span class="ex-level level-easy">קל</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(6, 214, 160, 0.3);">
+                        <div class="ex-number">04</div>
+                        <div class="ex-content">כתוב קוד שסופר כמה תאים הם null במערך.</div>
+                        <span class="ex-level level-easy">קל</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(6, 214, 160, 0.3);">
+                        <div class="ex-number">05</div>
+                        <div class="ex-content">כתוב קוד שסופר כמה תאים אינם null.</div>
+                        <span class="ex-level level-easy">קל</span>
+                    </div>
+                </div>
+
+                <!-- Medium -->
+                <h3 class="practice-group-title med"><i class="ph ph-rocket"></i> שאלות בינוניות</h3>
+                <div class="exercises-grid">
+                    <div class="exercise-card" style="border-color: rgba(0, 180, 216, 0.3);">
+                        <div class="ex-number">06</div>
+                        <div class="ex-content">צור מערך באורך 4, מלא 3 תלמידים והשאר תא אחד null. מצא את התלמיד עם הציון הגבוה ביותר (הדפס אותו).</div>
+                        <span class="ex-level level-med">בינוני</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(0, 180, 216, 0.3);">
+                        <div class="ex-number">07</div>
+                        <div class="ex-content">חשב ממוצע ציונים במערך שיש בו גם null.</div>
+                        <span class="ex-level level-med">בינוני</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(0, 180, 216, 0.3);">
+                        <div class="ex-number">08</div>
+                        <div class="ex-content">חפש תלמיד לפי id והדפס אם נמצא, אחרת הדפס “Not found”.</div>
+                        <span class="ex-level level-med">בינוני</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(0, 180, 216, 0.3);">
+                        <div class="ex-number">09</div>
+                        <div class="ex-content">מצא את התלמיד עם הציון הנמוך ביותר (מתעלם מ-null).</div>
+                        <span class="ex-level level-med">בינוני</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(0, 180, 216, 0.3);">
+                        <div class="ex-number">10</div>
+                        <div class="ex-content">ספור כמה תלמידים עברו קורס (grade>=60).</div>
+                        <span class="ex-level level-med">בינוני</span>
+                    </div>
+                </div>
+
+                <!-- Hard -->
+                <h3 class="practice-group-title hard"><i class="ph ph-lightning"></i> שאלות מתקדמות</h3>
+                <div class="exercises-grid">
+                    <div class="exercise-card" style="border-color: rgba(255, 159, 28, 0.3);">
+                        <div class="ex-number">11</div>
+                        <div class="ex-content">מצא את האינדקס של התלמיד הראשון שהשם שלו "Dana" (מתעלם מ-null).</div>
+                        <span class="ex-level level-hard">מתקדם</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(255, 159, 28, 0.3);">
+                        <div class="ex-number">12</div>
+                        <div class="ex-content">כתוב קוד שמדפיס רק תלמידים מצטיינים (grade>=90).</div>
+                        <span class="ex-level level-hard">מתקדם</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(255, 159, 28, 0.3);">
+                        <div class="ex-number">13</div>
+                        <div class="ex-content">מצא ממוצע ציונים של תלמידים שעברו (grade>=60) בלבד.</div>
+                        <span class="ex-level level-hard">מתקדם</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(255, 159, 28, 0.3);">
+                        <div class="ex-number">14</div>
+                        <div class="ex-content">צור מערך באורך 6. מלא תלמידים רק באינדקסים זוגיים (0,2,4). הדפס בצורה בטוחה.</div>
+                        <span class="ex-level level-hard">מתקדם</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(255, 159, 28, 0.3);">
+                        <div class="ex-number">15</div>
+                        <div class="ex-content">כתוב קוד שמחליף בין שני תאים במערך (למשל 0 ו־2) אם שניהם לא null.</div>
+                        <span class="ex-level level-hard">מתקדם</span>
+                    </div>
+                </div>
+
+                <!-- Expert -->
+                <h3 class="practice-group-title expert"><i class="ph ph-fire"></i> אתגר</h3>
+                <div class="exercises-grid">
+                    <div class="exercise-card" style="border-color: rgba(255, 77, 109, 0.3);">
+                        <div class="ex-number">16</div>
+                        <div class="ex-content">מצא האם קיימים שני תלמידים שונים עם אותו id (מתעלם מ-null).</div>
+                        <span class="ex-level level-expert">אתגר</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(255, 77, 109, 0.3);">
+                        <div class="ex-number">17</div>
+                        <div class="ex-content">מצא האם קיימים שני תלמידים שונים עם אותו name (מתעלם מ-null).</div>
+                        <span class="ex-level level-expert">אתגר</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(255, 77, 109, 0.3);">
+                        <div class="ex-number">18</div>
+                        <div class="ex-content">מצא את מספר התלמידים שהציון שלהם נמצא בטווח 80..100 (מתעלם מ-null).</div>
+                        <span class="ex-level level-expert">אתגר</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(255, 77, 109, 0.3);">
+                        <div class="ex-number">19</div>
+                        <div class="ex-content">מצא את התלמיד השני בגובהו (הציון השני הכי גבוה) במערך (מתעלם מ-null).</div>
+                        <span class="ex-level level-expert">אתגר</span>
+                    </div>
+                    <div class="exercise-card" style="border-color: rgba(255, 77, 109, 0.3);">
+                        <div class="ex-number">20</div>
+                        <div class="ex-content">הסבר במילים שלך: למה במערך של Student יכולים להיות null, ובמערך של int לא?</div>
+                        <span class="ex-level level-expert">אתגר</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>כל הזכויות שמורות © יובל זכאי. אין להעתיק, לשכפל או להפיץ ללא אישור מראש.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
